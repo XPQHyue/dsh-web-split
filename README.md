@@ -27,7 +27,10 @@ dsh plugin --profile web add /path/to/dsh-web-split
   （原 `switch(location.hostname)` 对未知主机名直接 `throw`，导致"页面资源加载异常"）；
 - SSE 流式透传，聊天流式输出不受影响。
 
-代理端口经 `webServer` 路由 `/dsw-proxy-port` 暴露给客户端。
+代理端口固定为 `127.0.0.1:8799`（冲突时回退 8800-8810 并自动回收孤儿代理），
+经 `webServer` 路由 `/dsw-proxy-port` 暴露给客户端。
+固定端口保证 iframe origin 稳定，因此 DeepSeek 网页版的登录态（localStorage）
+在 DSH 重启后仍然保留，无需重复登录。
 
 ## 已知限制
 
