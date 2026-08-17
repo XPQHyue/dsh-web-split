@@ -1,0 +1,57 @@
+{
+  "name": "dsh-web-split",
+  "version": "1.0.0",
+  "description": "DeepSeek 免费网页版分屏插件：本地反向代理 chat.deepseek.com（剥 CSP/frame-ancestors、改写 cookie 与资源路径、main.js 环境补丁），在 DSH 内以右侧 iframe 面板分屏打开网页版，不打断当前任务。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "client-plugin",
+    "proxy",
+    "iframe",
+    "web"
+  ],
+  "license": "MIT",
+  "dshhub": {
+    "schemaVersion": 1,
+    "displayName": "dsh-web-split",
+    "summary": "DeepSeek 免费网页版分屏：本地反向代理 chat.deepseek.com（剥 CSP/改 cookie/资源改写），在 DSH 内以右侧 iframe 面板打开网页版，不打断当前任务。",
+    "categories": ["Web UI", "工具"],
+    "surfaces": ["host", "web"],
+    "capabilities": {
+      "provides": []
+    },
+    "compatibility": {
+      "dsh": ">=0.1.0-rc.5",
+      "node": ">=20"
+    },
+    "permissions": {
+      "network": [
+        "https://chat.deepseek.com",
+        "https://fe-static.deepseek.com"
+      ]
+    }
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
